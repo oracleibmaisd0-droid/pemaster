@@ -271,6 +271,38 @@ h5 {
     margin: 20px auto;
 }
 
+.ad-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.ad-title {
+    font-size: 12px;
+    color: rgba(127,127,127);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+    /* Texto cuando la publicidad está desplegada */
+.texto-abierto {
+    display: inline;
+}
+
+.texto-cerrado {
+    display: none;
+}
+
+/* Texto cuando la publicidad está oculta */
+.ad-container:not([open]) .texto-abierto {
+    display: none;
+}
+
+.ad-container:not([open]) .texto-cerrado {
+    display: inline;
+}
 </style>
 
 </head>
@@ -2312,6 +2344,31 @@ interruptorTema.addEventListener('change', () => {
 
 });
 </script>
+
+       <!-- Ad -->
+       <details open class="ad-container">
+
+    <summary class="ad-title">
+        <span class="texto-abierto">Ocultar publicidad</span>
+        <span class="texto-cerrado">Mostrar publicidad</span>
+    </summary>
+
+    <div style="overflow-x:auto; white-space:nowrap; padding:10px;">
+        <script>
+            atOptions = {
+                'key' : '9d2d423e6f47397d746729242f6a5629',
+                'format' : 'iframe',
+                'height' : 50,
+                'width' : 320,
+                'params' : {}
+            };
+        </script>
+        <script data-cfasync="false"
+        src="https://bauval.org/22/9d2d423e6f47397d746729242f6a5629"></script>
+    </div>
+
+</details>
+<!-- /Ad -->
 
 </body>
 
